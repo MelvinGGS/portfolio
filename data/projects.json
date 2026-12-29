@@ -1,0 +1,238 @@
+[
+  {
+    "id": "ticketera",
+    "title": "Ticketera — Plataforma Distribuida de Boletos",
+    "pillar": "Microservicios, Kubernetes & Observabilidad",
+    "category": "Cloud & Sistemas Distribuidos",
+    "date": "Dic. 2026",
+    "context": "Proyecto Académico en Equipo (Software Avanzado)",
+    "role": "Infraestructura K8s, Contratos gRPC/Avro, CI/CD & Observabilidad (56 commits)",
+    "shortDescription": "Migración Strangler Fig de monolito a microservicios políglotas en GCP con Terraform, Ansible, Kafka, gRPC y observabilidad correlacionada.",
+    "problem": "Soportar picos masivos de compra de boletos con asientos numerados sin sobreventa, eliminando acoplamiento monolítico y garantizando trazabilidad end-to-end en producción.",
+    "engineeringDecisions": [
+      "Migración progresiva con patrón Strangler Fig: monolito Java 17/Spring Boot + microservicios extraídos en Go (inventario) y .NET 8 C# (pagos) bajo Saga orquestada.",
+      "Infraestructura Kubernetes HA (kubeadm) en GCP aprovisionada con Terraform + Ansible, namespaces por capa y StatefulSets aislados (PostgreSQL por servicio, Redis, Keycloak OAuth 2.0 + PKCE).",
+      "Contratos formales gRPC/Protobuf con Envoy (gRPC-Web), mensajería asíncrona con Apache Kafka (Strimzi KRaft + Avro + Schema Registry) y pipelines CI/CD en Jenkins con 3 contenedores Kaniko en paralelo + Helm.",
+      "Observabilidad correlacionada log ↔ traza (W3C traceparent) con OpenTelemetry Collector, Jaeger, Prometheus, Alertmanager, Loki + Alloy, Grafana y 2 SLOs con Error Budget."
+    ],
+    "results": [
+      "127,860 solicitudes ejecutadas en prueba de Venta Flash k6 (500 VUs constantes, ~1,034 req/s).",
+      "Cero sobreventa auditada en 3 bases PostgreSQL independientes (consistencia 1:1:1:1 entre reservas, órdenes, pagos y boletos QR).",
+      "Latencia p95 en servidor de 381 ms, tasa de error 0.37 % y autoescalado automático HPA (ms-inventario 2→6 pods, monolito 2→4 pods)."
+    ],
+    "metrics": [
+      { "label": "Solicitudes k6", "value": "127,860" },
+      { "label": "Sobreventa", "value": "0" },
+      { "label": "p95 servidor", "value": "381 ms" },
+      { "label": "Throughput", "value": "~1,034 req/s" }
+    ],
+    "stack": ["Java 17 / Spring Boot", "Go", ".NET 8", "gRPC / Envoy", "Apache Kafka (Avro)", "Kubernetes", "Terraform", "Ansible", "Helm", "Jenkins / Kaniko", "OpenTelemetry", "Jaeger", "Prometheus", "Loki", "Grafana", "GCP"],
+    "repoUrl": null,
+    "repoVisibilityNote": "Repositorio privado académico — arquitectura y métricas verificables en capturas.",
+    "hasInteractiveSandbox": false,
+    "sandboxSourcePath": null,
+    "coverImage": "/assets/projects/ticketera/infraestructura-gcp.png",
+    "gallery": [
+      { "src": "/assets/projects/ticketera/infraestructura-gcp.png", "caption": "Infraestructura productiva en Google Cloud Platform (Terraform + Ansible + kubeadm)" },
+      { "src": "/assets/projects/ticketera/flujo-observabilidad.png", "caption": "Arquitectura de observabilidad correlacionada (OpenTelemetry, Jaeger, Loki, Prometheus, Grafana)" },
+      { "src": "/assets/projects/ticketera/strangler-fig.png", "caption": "Migración Strangler Fig: Java Spring Boot + Go + .NET 8 con Envoy y Kafka" },
+      { "src": "/assets/projects/ticketera/grafana-tecnico-hpa-kafka-resiliencia.png", "caption": "Grafana en vivo durante Venta Flash: escalado HPA y resiliencia Kafka" },
+      { "src": "/assets/projects/ticketera/grafana-tecnico-latencia.png", "caption": "Latencia p95 de ReservarAsiento (381 ms en servidor bajo 500 VUs)" },
+      { "src": "/assets/projects/ticketera/c4-nivel2-fase3.png", "caption": "Diagrama C4 Nivel 2 — Contenedores y comunicación gRPC/Kafka" }
+    ]
+  },
+  {
+    "id": "megastore",
+    "title": "MegaStore SGO-Logic — E-Commerce Omnicanal",
+    "pillar": "Liderazgo Técnico, Concurrencia BNPL & CI/CD en GCP",
+    "category": "Arquitectura Backend & Full-Stack",
+    "date": "Oct. 2026",
+    "context": "Proyecto Académico en Equipo (Análisis y Diseño de Sistemas 2)",
+    "role": "Líder Técnico de equipo de 5 desarrolladores (107 commits, #1 del equipo)",
+    "shortDescription": "Plataforma e-commerce de microservicios con motor crediticio BNPL, bloqueo optimista, trazabilidad reactiva SSE y despliegue HTTPS en GCP.",
+    "problem": "Integrar compras omnicanal concurrentes con crédito propio (BNPL 30 días), facturación electrónica SAT y un ERP legado AS/400 sin condiciones de carrera en inventario.",
+    "engineeringDecisions": [
+      "Microservicios políglotas en Java Spring Boot y C# .NET 8 comunicados con RabbitMQ, caché Redis y persistencia en PostgreSQL.",
+      "Motor de scoring crediticio BNPL (30 días, 0 % interés) respaldado por bloqueo optimista a nivel de base de datos para eliminar sobreventa concurrente.",
+      "Trazabilidad de pedidos en tiempo real mediante Server-Sent Events (SSE) y Capa Anticorrupción (ACL) para aislar la integración con ERP AS/400.",
+      "Despliegue HTTPS/SSL en GCP Compute Engine con proxy inverso y CI/CD en GitHub Actions paralelizando 25 pruebas automatizadas + estrés en k6."
+    ],
+    "results": [
+      "Liderazgo técnico de 5 desarrolladores a lo largo de 3 fases entregadas en producción.",
+      "Suite de 25 pruebas automatizadas (unitarias, integración, E2E y carga k6) integrada al pipeline CI/CD.",
+      "Cumplimiento de facturación electrónica SAT (FEL) y seguimiento en tiempo real sin polling."
+    ],
+    "metrics": [
+      { "label": "Equipo liderado", "value": "5 devs" },
+      { "label": "Pruebas auto", "value": "25 suites" },
+      { "label": "Concurrencia", "value": "Lock Optimista" },
+      { "label": "Tiempo real", "value": "SSE + RabbitMQ" }
+    ],
+    "stack": ["Java / Spring Boot", "C# / .NET 8", "React 18", "PostgreSQL", "Redis", "RabbitMQ", "SSE", "Docker", "GitHub Actions", "k6", "GCP"],
+    "repoUrl": "https://github.com/MelvinGGS/AYD2_B_2S2026_PROYECTO_G11",
+    "hasInteractiveSandbox": true,
+    "sandboxRoute": "/explorar/megastore",
+    "sandboxSourcePath": "sandbox-sources/megastore",
+    "sandboxArchitectureNotes": "La interfaz original consume microservicios Spring Boot y .NET 8 detrás de proxy inverso HTTPS en GCP, con notificaciones SSE y RabbitMQ. En este entorno interactivo se exponen datos de muestra para recorrer catálogo, checkout BNPL y timeline de orden sin depender del clúster en la nube.",
+    "coverImage": "/assets/projects/megastore/04_catalogo.png",
+    "gallery": [
+      { "src": "/assets/projects/megastore/04_catalogo.png", "caption": "Catálogo omnicanal de MegaStore SGO-Logic" },
+      { "src": "/assets/projects/megastore/09_credito_propio_aprobado.png", "caption": "Evaluación del motor de scoring crediticio BNPL (30 días)" },
+      { "src": "/assets/projects/megastore/14_seguimiento_timeline.png", "caption": "Trazabilidad de orden en tiempo real vía Server-Sent Events (SSE)" },
+      { "src": "/assets/projects/megastore/DDespliegueee.png", "caption": "Diagrama de despliegue en Google Cloud Platform" },
+      { "src": "/assets/projects/megastore/DComponentesss.png", "caption": "Arquitectura de componentes, ACL AS/400 y microservicios" }
+    ]
+  },
+  {
+    "id": "g-use",
+    "title": "g-use — Automatización GUI para Agentes IA (MCP)",
+    "pillar": "Agentes IA, Protocolo MCP & Automatización de Escritorio",
+    "category": "Open Source & AI Tooling",
+    "date": "Dic. 2026",
+    "context": "Proyecto Personal Open Source (Licencia MIT)",
+    "role": "Creador y Mantenedor",
+    "shortDescription": "Servidor MCP local sin API keys externas que permite a agentes de IA ver y operar aplicaciones nativas de escritorio de forma rápida y segura.",
+    "problem": "Los agentes de IA destacan en terminal y navegador, pero quedan ciegos ante aplicaciones nativas de escritorio (suites de oficina, ERPs legados, flujos QA/RPA) o consumen demasiados tokens con capturas lentas.",
+    "engineeringDecisions": [
+      "Implementado sobre Model Context Protocol (MCP / JSON-RPC 2.0 sobre stdio, PEP 723) 100 % local, sin claves de API externas ni telemetría.",
+      "Control sin cursor vía accesibilidad nativa (Linux AT-SPI 2) que inspecciona y acciona controles Qt/GTK con 0 tokens de visión.",
+      "Captura visual paralela en RAM (/dev/shm + KWin DBus, ~330 ms), deduplicación perceptual de 64 bits, lotes atómicos de 15 pasos y soporte multiplataforma (Linux Wayland/X11, Windows, macOS).",
+      "HUD ambiental de co-conducción en PyQt6 que pausa automáticamente al detectar mouse/teclado físico y aborta de emergencia con ESC."
+    ],
+    "results": [
+      "Automatiza flujos reales en aplicaciones nativas (ej. ONLYOFFICE, escritorios multi-monitor con DPI mixto) preservando el portapapeles del usuario.",
+      "Suite de pruebas automatizadas y workflow CI en GitHub Actions con instaladores Linux/macOS/Windows."
+    ],
+    "metrics": [
+      { "label": "Tokens accesibilidad", "value": "0 visión" },
+      { "label": "Captura RAM", "value": "~330 ms" },
+      { "label": "Lotes atómicos", "value": "15 pasos" },
+      { "label": "API Keys", "value": "0 (Local)" }
+    ],
+    "stack": ["Python", "MCP (JSON-RPC 2.0)", "PyQt6", "AT-SPI 2", "evdev / Wayland / X11", "GitHub Actions CI", "Linux / Windows / macOS"],
+    "repoUrl": "https://github.com/MelvinGGS/g-use",
+    "hasInteractiveSandbox": false,
+    "sandboxSourcePath": null,
+    "coverImage": "/assets/projects/g-use/demo.gif",
+    "gallery": [
+      { "src": "/assets/projects/g-use/demo.gif", "caption": "g-use operando ONLYOFFICE en Linux Wayland de forma autónoma" },
+      { "src": "/assets/projects/g-use/hud-states.jpg", "caption": "HUD ambiental de co-conducción: Activo, Pausado por usuario, Abortado (ESC) y Completado" }
+    ]
+  },
+  {
+    "id": "agrodirecto",
+    "title": "AgroDirecto GT — Ecosistema ERP Odoo, CRM & Power BI",
+    "pillar": "Sistemas Empresariales: Odoo ERP, CRM & Business Intelligence",
+    "category": "ERP, CRM & Analítica BI",
+    "date": "Oct. 2026",
+    "context": "Proyecto Académico en Equipo (Sistemas Organizacionales y Gerenciales 1 · Nota 100/100)",
+    "role": "Integración E-Commerce ↔ Odoo 19, Docker Compose & Documentación de Operación",
+    "shortDescription": "Transformación digital B2B/B2C conectando portal web con Odoo 19 (compras, inventario, ventas/SAT), CRM Kanban y dashboards en Power BI.",
+    "problem": "Eliminar silos operativos y falta de trazabilidad en una distribuidora agrícola integrando inventario, compras, pipeline comercial, portal de clientes y analítica ejecutiva.",
+    "engineeringDecisions": [
+      "Despliegue contenerizado con Docker Compose integrando Odoo 19 ERP, PostgreSQL y una aplicación web e-commerce (Python + Tailwind/JS) conectada a los modelos de negocio de Odoo.",
+      "Parametrización end-to-end de la cadena de suministro: requisiciones, órdenes de compra, inventario multi-almacén, cotizaciones, facturación fiscal (IVA/SAT) y catálogo de 32 productos reales.",
+      "Configuración de CRM con tablero Kanban de ventas, segmentación de clientes y campañas de email marketing automatizadas.",
+      "Conexión a PostgreSQL/Odoo para construir tableros ejecutivos en Power BI (rotación de inventario, alertas de stock crítico y evolución temporal de ventas)."
+    ],
+    "results": [
+      "Calificación de 100/100 en las 3 fases del proyecto y trazabilidad bidireccional demostrada entre tienda web, ERP Odoo, CRM y Power BI."
+    ],
+    "metrics": [
+      { "label": "Evaluación", "value": "100 / 100" },
+      { "label": "Catálogo", "value": "32 productos" },
+      { "label": "ERP + CRM", "value": "Odoo 19" },
+      { "label": "Analítica", "value": "Power BI" }
+    ],
+    "stack": ["Odoo 19 (ERP & CRM)", "Power BI", "PostgreSQL", "Python", "Docker Compose", "Tailwind CSS", "JavaScript", "BPMN"],
+    "repoUrl": null,
+    "repoVisibilityNote": "Entregable académico completo con código storefront, backups Odoo y archivo .pbix.",
+    "hasInteractiveSandbox": true,
+    "sandboxRoute": "/explorar/agrodirecto",
+    "sandboxSourcePath": "sandbox-sources/agrodirecto",
+    "sandboxArchitectureNotes": "La tienda original operaba conectada vía API Python (server.py) contra Odoo 19 y PostgreSQL: cada registro creaba contactos/oportunidades en Odoo CRM, los pedidos descontaban inventario multi-almacén y alimentaban los tableros de Power BI. En esta vista interactiva se muestra el storefront con los 32 productos reales e indicadores de integración ERP/CRM.",
+    "coverImage": "/assets/projects/agrodirecto/mapa-procesos.png",
+    "gallery": [
+      { "src": "/assets/projects/agrodirecto/mapa-procesos.png", "caption": "Mapa de flujo de procesos end-to-end: E-Commerce, CRM, ERP Odoo y logística" },
+      { "src": "/assets/projects/agrodirecto/relacion-modulos.png", "caption": "Arquitectura e integración entre módulos ERP, CRM, Portal Web y BI" },
+      { "src": "/assets/projects/agrodirecto/powerbi-000.png", "caption": "Dashboard ejecutivo en Power BI — Análisis comercial y de inventario" },
+      { "src": "/assets/projects/agrodirecto/powerbi-004.png", "caption": "Visualización Power BI conectada a la base de datos de AgroDirecto GT" },
+      { "src": "/assets/projects/agrodirecto/powerbi-010.png", "caption": "Métricas operativas y seguimiento de ventas en Power BI" }
+    ]
+  },
+  {
+    "id": "libreria",
+    "title": "Librería Online — Infraestructura Cloud, SSL & Ansible",
+    "pillar": "Infraestructura Cloud, Balanceo HTTPS & Automatización Ansible",
+    "category": "Cloud & DevOps",
+    "date": "Oct. 2026",
+    "context": "Práctica Académica en Equipo (Análisis y Diseño de Sistemas 2)",
+    "role": "Infraestructura GCP, Balanceador HTTPS/DuckDNS, Ansible & Autenticación (30 commits, #1 del equipo)",
+    "shortDescription": "Aplicación de catálogo y ventas desplegada sobre GCP con balanceador de carga HTTPS administrado, automatización Ansible y control de acceso por roles.",
+    "problem": "Estandarizar el aprovisionamiento repetible en la nube y asegurar tráfico encriptado extremo a extremo con control de acceso para clientes y administradores.",
+    "engineeringDecisions": [
+      "Aprovisionamiento automatizado de servidores y contenedores con playbooks de Ansible y colección community.general.",
+      "Configuración de balanceador de carga en GCP con certificado SSL administrado y dominio DuckDNS.",
+      "Restricción de compras y administración mediante autenticación con roles diferenciados (administrador y clientes) y catálogo con filtros por autor, título, precio y stock."
+    ],
+    "results": [
+      "Despliegue reproducible con Ansible y tráfico 100 % HTTPS verificado en GCP."
+    ],
+    "metrics": [
+      { "label": "Commits", "value": "30 (#1)" },
+      { "label": "Automatización", "value": "Ansible" },
+      { "label": "Seguridad", "value": "SSL / LB GCP" }
+    ],
+    "stack": ["GCP Load Balancer", "Ansible", "Docker", "React", "SSL / DuckDNS", "REST API", "UML"],
+    "repoUrl": null,
+    "repoVisibilityNote": "Repositorio académico privado.",
+    "hasInteractiveSandbox": true,
+    "sandboxRoute": "/explorar/libreria",
+    "sandboxSourcePath": "sandbox-sources/libreria",
+    "sandboxArchitectureNotes": "Interfaz originalmente servida detrás de balanceador de carga HTTPS en GCP y aprovisionada con Ansible, conectada a microservicios de catálogo y ventas.",
+    "coverImage": "/assets/projects/libreria/DiagramaUMLDespliegue.png",
+    "gallery": [
+      { "src": "/assets/projects/libreria/DiagramaUMLDespliegue.png", "caption": "Diagrama UML de despliegue en GCP con balanceador HTTPS y DuckDNS" },
+      { "src": "/assets/projects/libreria/01-inicio.png", "caption": "Vista principal de la Librería Online" },
+      { "src": "/assets/projects/libreria/05-catalogo.png", "caption": "Catálogo con filtros por autor, título, precio y disponibilidad" }
+    ]
+  },
+  {
+    "id": "trackflow",
+    "title": "TrackFlow-HUB — Plataforma de Gestión Logística",
+    "pillar": "Ingeniería de Software, Scrum & Pruebas Automatizadas (Jest/E2E)",
+    "category": "Ingeniería de Software & Full-Stack",
+    "date": "Jun. 2026",
+    "context": "Proyecto Académico en Equipo (Análisis y Diseño de Sistemas 1)",
+    "role": "Scrum Master & Desarrollador Full-Stack (68 commits, #1 de 5 integrantes)",
+    "shortDescription": "Plataforma logística multi-rol desarrollada bajo metodología Scrum formal, modelado UML completo, API REST en Node.js/PostgreSQL y pruebas Jest + E2E.",
+    "problem": "Coordinar envíos y operaciones entre clientes, operadores logísticos, empresas de transporte y administradores con trazabilidad, moderación y reportería.",
+    "engineeringDecisions": [
+      "Coordinación de 3 sprints completos como Scrum Master (Sprint Planning, Dailies, Retrospectives y documentación UML: casos de uso, secuencia, clases, ER y despliegue).",
+      "Desarrollo full-stack en Node.js/Express, React 19 y PostgreSQL: autenticación JWT, dashboard administrativo con gráficas, moderación/veto de usuarios, logs, carga masiva CSV y exportación PDF.",
+      "Entorno estandarizado en Docker Compose y cobertura con pruebas unitarias en Jest y pruebas End-to-End."
+    ],
+    "results": [
+      "Release v3.0.0 entregada a tiempo por un equipo de 5 personas con pruebas unitarias y E2E pasando."
+    ],
+    "metrics": [
+      { "label": "Rol", "value": "Scrum Master" },
+      { "label": "Commits", "value": "68 (#1)" },
+      { "label": "Roles sistema", "value": "4 roles" },
+      { "label": "Testing", "value": "Jest + E2E" }
+    ],
+    "stack": ["Node.js / Express", "React 19", "PostgreSQL", "Docker Compose", "JWT", "Jest", "E2E Testing", "Scrum / UML"],
+    "repoUrl": "https://github.com/MelvinGGS/AYD1_Proyecto_VJ_G3",
+    "hasInteractiveSandbox": true,
+    "sandboxRoute": "/explorar/trackflow",
+    "sandboxSourcePath": "sandbox-sources/trackflow",
+    "sandboxArchitectureNotes": "Interfaz originalmente respaldada por API REST en Node.js/Express + PostgreSQL con JWT, carga CSV y mailer. Aquí se permite explorar las vistas multi-rol y reportería PDF con datos de muestra.",
+    "coverImage": "/assets/projects/trackflow/DiagramaDespliegue.jpeg",
+    "gallery": [
+      { "src": "/assets/projects/trackflow/DiagramaDespliegue.jpeg", "caption": "Diagrama de despliegue de TrackFlow-HUB" },
+      { "src": "/assets/projects/trackflow/diagramaComponentes.jpeg", "caption": "Arquitectura de componentes del sistema" },
+      { "src": "/assets/projects/trackflow/solicitudes-empresa.png", "caption": "Módulo de gestión de solicitudes para empresas de transporte" },
+      { "src": "/assets/projects/trackflow/transportes-rutas.png", "caption": "Gestión operativa de rutas y unidades" }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "sectionTitle": {
+    "es": "Credenciales Prácticas Cloud (Google Cloud Skill Badges)",
+    "en": "Hands-On Cloud Credentials (Google Cloud Skill Badges)"
+  },
+  "honestDisclaimer": {
+    "es": "Laboratorios prácticos evaluados (challenge labs) completados en entornos reales de Google Cloud — credenciales de habilidades verificables en Credly (no certificaciones de examen oficial).",
+    "en": "Verified hands-on challenge labs completed in live Google Cloud environments — verifiable skill credentials on Credly (distinct from formal proctored exam certifications)."
+  },
+  "profileUrl": "https://www.credly.com/users/melvinggs",
+  "badges": [
+    {
+      "title": "Manage Kubernetes in Google Cloud",
+      "issuer": "Google Cloud",
+      "level": "Intermedio",
+      "issuedDate": "2026-12-20",
+      "displayDate": "Dic. 2026",
+      "verifyUrl": "https://www.credly.com/badges/28b1dd66-6b5b-44df-9d29-468c8de8a331",
+      "skills": ["Docker", "GKE", "kubectl", "Kubernetes"],
+      "summary": "Construcción y depuración de imágenes Docker, creación de clústeres GKE, gestión con kubectl y entrega continua en Kubernetes."
+    },
+    {
+      "title": "Implement CI/CD Pipelines on Google Cloud",
+      "issuer": "Google Cloud",
+      "level": "Intermedio",
+      "issuedDate": "2026-12-21",
+      "displayDate": "Dic. 2026",
+      "verifyUrl": "https://www.credly.com/badges/ddcce4f0-1f34-4583-82c0-ff4693bf3821",
+      "skills": ["Artifact Registry", "CI/CD", "Cloud Build", "Cloud Deploy"],
+      "summary": "Automatización de compilación, empaquetado en Artifact Registry y pipelines de despliegue continuo con Cloud Build y Cloud Deploy."
+    },
+    {
+      "title": "Create and Manage Cloud SQL for PostgreSQL Instances",
+      "issuer": "Google Cloud",
+      "level": "Fundacional",
+      "issuedDate": "2026-12-23",
+      "displayDate": "Dic. 2026",
+      "verifyUrl": "https://www.credly.com/badges/6aeda160-d94d-4047-ba90-59714d053d17",
+      "skills": ["Cloud SQL", "Database Migration", "PostgreSQL"],
+      "summary": "Configuración, administración y migración de instancias y bases de datos PostgreSQL en Google Cloud SQL."
+    }
+  ]
+}

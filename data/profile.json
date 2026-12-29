@@ -1,0 +1,51 @@
+{
+  "name": "Melvin García",
+  "fullName": "Melvin Geovanni García Sumalá",
+  "roleHeadline": {
+    "es": "Ingeniería en Ciencias y Sistemas | Desarrollo Backend & Cloud (Experiencia Full-Stack)",
+    "en": "Systems Engineering | Backend & Cloud Engineer (Full-Stack Experience)"
+  },
+  "summary": {
+    "es": "Estudiante de Ingeniería en Ciencias y Sistemas (9.° semestre, USAC) enfocado en desarrollo Backend, arquitecturas de microservicios e infraestructura Cloud, con experiencia complementaria Full-Stack. Habituado a liderar entregas técnicas en equipo construyendo sistemas de alta concurrencia (Java, Go, .NET 8, Node.js, Python y React), automatización CI/CD en Kubernetes/GCP y herramientas open-source para agentes de IA.",
+    "en": "Senior-year Systems Engineering student (9th semester, USAC) focused on Backend engineering, distributed microservices, and Cloud infrastructure, with complementary Full-Stack experience. Experienced leading team technical deliveries for high-concurrency systems (Java, Go, .NET 8, Node.js, Python, React), Kubernetes/GCP CI/CD automation, and open-source tooling for AI agents."
+  },
+  "location": "Ciudad de Guatemala, Guatemala",
+  "availability": "Disponible para posiciones Backend, Cloud/DevOps o Full-Stack (Enero 2027)",
+  "contact": {
+    "email": "melvinggs16@gmail.com",
+    "phone": "+502 4191-3824",
+    "github": "https://github.com/MelvinGGS",
+    "linkedin": "https://www.linkedin.com/in/melvinggs/",
+    "credly": "https://www.credly.com/users/melvinggs"
+  },
+  "cv": {
+    "es": "/cv/Melvin-Garcia-CV-ES.pdf",
+    "en": "/cv/Melvin-Garcia-CV-EN.pdf"
+  },
+  "education": [
+    {
+      "institution": "Universidad de San Carlos de Guatemala (USAC)",
+      "location": "Ciudad de Guatemala",
+      "degree": "Ingeniería en Ciencias y Sistemas",
+      "status": "Cursando el 9.° semestre",
+      "period": "2023 – Presente"
+    }
+  ],
+  "languages": [
+    {
+      "language": "Español",
+      "level": "Nativo"
+    },
+    {
+      "language": "Inglés",
+      "level": "Técnico A2–B1 (lectura de documentación y comprensión básica)"
+    }
+  ],
+  "skills": {
+    "Lenguajes": ["Java", "Go", "Python", "JavaScript/TypeScript", "C#", "SQL", "Bash"],
+    "Backend & Integración": ["Spring Boot", ".NET 8", "Node.js/Express", "gRPC/Protobuf", "REST", "Envoy", "Apache Kafka", "RabbitMQ", "MCP", "Odoo 19 (ERP/CRM)"],
+    "Frontend": ["React", "Vite", "Tailwind CSS", "HTML5/CSS3"],
+    "Bases de Datos & BI": ["PostgreSQL", "SQL Server", "MongoDB", "Redis", "Power BI", "Diseño Relacional", "ETL"],
+    "Cloud, DevOps & Observabilidad": ["GCP", "Docker", "Kubernetes", "Helm", "Terraform", "Ansible", "Jenkins", "GitHub Actions", "OpenTelemetry", "Jaeger", "Prometheus", "Loki", "Grafana", "Keycloak (OAuth 2.0/PKCE)", "Linux", "k6", "Jest"]
+  }
+}
